@@ -27,7 +27,17 @@ public class Cafe {
     }
     
     public void aplicarDescuento(double porcentaje) {
-        double descuento = precioPorKilo * (porcentaje / 100);
-        precioPorKilo = precioPorKilo - descuento;
+        if (porcentaje > 0 && porcentaje <= 100) {
+            double descuento = precioPorKilo * (porcentaje / 100);
+            double nuevoPrecio = precioPorKilo - descuento;
+            
+            System.out.println("Descuento aplicado: " + porcentaje + "%");
+            System.out.println("Precio viejo: $" + precioPorKilo);
+            System.out.println("Precio nuevo: $" + nuevoPrecio);
+            
+            precioPorKilo = nuevoPrecio;
+        } else {
+            System.out.println("Error: El descuento debe ser entre 0 y 100");
+        }
     }
 }
