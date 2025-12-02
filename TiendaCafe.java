@@ -21,8 +21,23 @@ public class TiendaCafe {
         cafe1.actualizarCantidad(20.0f);
         System.out.println("Nueva cantidad de " + cafe1.nombre + ": " + cafe1.cantidadEnKilos + " kg");
         
-        System.out.println("\nAPLICAR DESCUENTO");
-        cafe3.aplicarDescuento(10);
-        System.out.println("Nuevo precio de " + cafe3.nombre + ": $" + cafe3.precioPorKilo);
+        System.out.println("\nAPLICAR DESCUENTOS");
+        
+        // Descuento válido
+        cafe3.aplicarDescuento(15);
+        System.out.println();
+        
+        // Descuento inválido
+        cafe2.aplicarDescuento(120);
+        System.out.println();
+        
+        // Otro descuento
+        cafe1.aplicarDescuento(5);
+        System.out.println();
+        
+        System.out.println("PRECIOS FINALES");
+        System.out.println(cafe1.nombre + ": $" + cafe1.calcularPrecioTotal());
+        System.out.println(cafe2.nombre + ": $" + cafe2.calcularPrecioTotal());
+        System.out.println(cafe3.nombre + ": $" + cafe3.calcularPrecioTotal());
     }
 }
